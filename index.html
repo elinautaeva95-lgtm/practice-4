@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Эклектика — бронирование загородных домов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <h1>Эклектика</h1>
+        <p class="subtitle">Загородные дома</p>
+      </div>
+      <div class="demo-note-wrap">
+        <p class="demo-note">Учебное демо, реальная бронь не оформляется</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="global-error" class="global-error" style="display: none;" role="alert"></div>
+
+    <!-- Фильтры -->
+    <section class="filters" aria-label="Фильтры">
+      <h2 class="section-title">Фильтры</h2>
+      <div class="filters-grid">
+        <label class="field" for="filter-capacity">
+          <span>Гостей от, чел.</span>
+          <input type="number" id="filter-capacity" min="1" max="12" value="1" />
+        </label>
+        <label class="field" for="filter-price">
+          <span>Цена до, ₽/ночь</span>
+          <input type="number" id="filter-price" min="0" step="500" value="20000" />
+        </label>
+        <label class="field field-inline" for="filter-free-only">
+          <input type="checkbox" id="filter-free-only" />
+          <span>Только свободные</span>
+        </label>
+        <button type="button" id="filter-reset" class="btn btn-ghost">Сбросить фильтры</button>
+      </div>
+      <p id="filter-summary" class="filter-summary" aria-live="polite"></p>
+    </section>
+
+    <!-- Сетка -->
+    <div class="layout">
+      <div class="col-main">
+        <!-- Схема посёлка -->
+        <section class="map-section" aria-label="Схема посёлка">
+          <h2 class="section-title">Схема посёлка</h2>
+          <div class="map-wrapper">
+            <div class="map" id="map">
+              <div class="map-road" aria-hidden="true"></div>
+              <div class="map-lake" aria-hidden="true"><span>Озеро</span></div>
+              <!-- Маркеры домов добавляются JS -->
+            </div>
+            <div id="map-empty" class="map-empty" style="display: none;">
+              <p>По вашему запросу ничего не найдено.</p>
+              <p class="hint">Попробуйте изменить фильтры или нажмите «Сбросить фильтры».</p>
+            </div>
+          </div>
+          <p class="map-legend">
+            <span class="legend-item"><i class="marker-icon marker-free"></i> свободен</span>
+            <span class="legend-item"><i class="marker-icon marker-busy"></i> занят</span>
+            <span class="legend-item"><i class="marker-icon marker-selected"></i> выбран</span>
+          </p>
+        </section>
+
+        <!-- Карточка выбранного дома -->
+        <section class="card-section" aria-label="Карточка дома">
+          <h2 class="section-title">Карточка дома</h2>
+          <div id="house-card" class="house-card">
+            <p class="placeholder">Выберите дом на схеме или в списке.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-side">
+        <!-- Список домов -->
+        <section class="list-section" aria-label="Список домов">
+          <h2 class="section-title">Список домов</h2>
+          <ul id="house-list" class="house-list"></ul>
+          <div id="list-empty" class="list-empty" style="display: none;">
+            <p>По вашему запросу ничего не найдено.</p>
+            <p class="hint">Попробуйте изменить фильтры или нажмите «Сбросить фильтры».</p>
+          </div>
+        </section>
+
+        <!-- Мои брони -->
+        <section class="bookings-section" aria-label="Мои брони">
+          <div class="bookings-header">
+            <h2 class="section-title">Мои брони</h2>
+            <button type="button" id="reset-demo-btn" class="btn btn-danger btn-sm">Сбросить демо</button>
+          </div>
+          <div id="bookings" class="bookings">
+            <p class="placeholder">Пока нет бронирований.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© Эклектика — учебный проект. Все данные хранятся локально.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
